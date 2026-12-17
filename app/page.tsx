@@ -46,7 +46,7 @@ export default function HomePage() {
                 <span className="grid size-10 place-items-center rounded-2xl bg-indigo-50 text-[#5556df]"><LayersGlyph /></span>
               </div>
               <div className="mt-5 space-y-3">
-                {featured.length > 0 ? featured.map((app, index) => (
+                {featured.length > 0 ? featured.map((app) => (
                   <div key={app.slug} className="flex items-center gap-4 rounded-2xl border border-slate-100 bg-white p-4">
                     <div className={`app-icon !size-12 !rounded-2xl text-lg ${app.iconClass}`}>{app.iconText}</div>
                     <div className="min-w-0 flex-1">
