@@ -5,6 +5,8 @@ create type public.app_status as enum ('draft', 'published', 'archived');
 create type public.release_status as enum ('draft', 'published', 'superseded');
 create type public.media_type as enum ('icon', 'screenshot');
 
+grant usage on schema public to anon, authenticated;
+
 create table public.admin_profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   role text not null check (role in ('admin', 'editor')),
