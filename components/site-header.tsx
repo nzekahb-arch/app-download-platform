@@ -16,7 +16,7 @@ export function SiteHeader() {
 
         <nav className="hidden items-center gap-9 text-[0.9rem] font-semibold text-slate-600 md:flex" aria-label="Main navigation">
           <Link className="transition hover:text-[#5556df]" href="/apps">Explore apps</Link>
-          <a className="transition hover:text-[#5556df]" href="/#about">About</a>
+          <Link className="transition hover:text-[#5556df]" href="/#about">About</Link>
         </nav>
 
         <Link
