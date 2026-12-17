@@ -100,7 +100,7 @@ export default async function AdminDashboardPage() {
 
           {appsError ? (
             <div className="m-6 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
-              We couldn't load app records. Check the database connection and table permissions.
+              We couldn&apos;t load app records. Check the database connection and table permissions.
             </div>
           ) : appRows.length === 0 ? (
             <div className="px-6 py-16 text-center">
