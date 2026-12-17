@@ -23,9 +23,10 @@ export default async function AdminDashboardPage() {
 
   const supabase = await createClient();
   const { data: claimsData } = await supabase.auth.getClaims();
-  const userId = claimsData?.claims?.sub;
+  const claims = claimsData?.claims;
+  const userId = claims?.sub;
 
-  if (!userId) {
+  if (!userId || !claims) {
     redirect("/admin/login");
   }
 
@@ -57,7 +58,7 @@ export default async function AdminDashboardPage() {
   const appRows = (data ?? []) as AppRow[];
   const publishedCount = appRows.filter((app) => app.status === "published").length;
   const draftCount = appRows.filter((app) => app.status === "draft").length;
-  const email = typeof claimsData.claims.email === "string" ? claimsData.claims.email : "AppShelf administrator";
+  const email = typeof claims.email === "string" ? claims.email : "AppShelf administrator";
 
   return (
     <section className="min-h-[75vh] bg-[#f7f8fc] py-10 sm:py-14">
